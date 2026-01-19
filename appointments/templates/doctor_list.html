@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctors</title>
+</head>
+<body>
+    <h1>Available Doctors</h1>
+    <ul>
+        {% for doctor in doctors %}
+            <li>
+                <strong>{{ doctor.name }}</strong><br>
+                Specialty: {{ doctor.specialty }}<br>
+                Available: {{ doctor.available_days }}<br>
+                <a href="{% url 'book_appointment' doctor.id %}">Book Appointment</a>
+            </li>
+            <hr>
+        {% empty %}
+            <li>No doctors available.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Appointment with {{ doctor.name }}</title>
+</head>
+<body>
+    <h1>Book Appointment with Dr. {{ doctor.name }}</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">Book Appointment</button>
+    </form>
+
+    <p><a href="{% url 'doctor_list' %}">Back to Doctors</a></p>
+</body>
+</html>
